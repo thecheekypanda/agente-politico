@@ -4,7 +4,38 @@ Living doc of where the project actually stands right now, separate from
 `docs/BACKLOG.md` (which tracks code completion) and `CLAUDE.md` (which
 tracks constraints that never change). Update this whenever real-world
 state changes — a deploy, a live run, an account-level step done or still
-pending. Last updated: 2026-10-29.
+pending. Last updated: 2026-12-15.
+
+## DECOMMISSIONED (2026-12-15)
+
+The project owner decided to shut this down — not delivering what was
+expected. Everything below this notice describes state as of 2026-10-29
+and is historical only; do not trust row counts, blockers, or "live site"
+claims further down as current.
+
+What's been done as part of decommissioning:
+- The daily `Ingestion` GitHub Actions workflow (`.github/workflows/ingest.yml`)
+  has been **disabled** (not deleted — reversible via the Actions tab or
+  `gh api -X PUT repos/thecheekypanda/agente-politico/actions/workflows/ingest.yml/enable`)
+  to stop further writes/API calls and stop the daily `ingestion-failure`
+  issue comments. Its last real run before being disabled failed on the
+  `ingest:votacoes` step with a plain `fetch failed` against openAR — an
+  upstream/network issue, not something introduced by this session's work.
+- This repository is being archived (read-only) right after this commit.
+- The following are **outside this session's reach** (no API access) and
+  are the account owner's to do directly:
+  - **Supabase project** `tradutor-politico` (ref `zxewotduifkdvigaroco`) —
+    to be deleted: Project Settings → General → Delete project (type the
+    project name to confirm). Holds ~2,300 iniciativas, ~2,200 votações,
+    6,192 drafted verdicts (0 approved) as of this notice.
+  - **Cloudflare Workers project** `agente-politico`
+    (serving `agente-politico.pedro-c-braganca.workers.dev`) — to be taken
+    down: Workers & Pages → agente-politico → Settings → scroll to
+    Delete, or disconnect the GitHub integration first if you want to stop
+    auto-deploys without deleting immediately.
+  - **Anthropic API billing** (console.anthropic.com → Plans & Billing) —
+    already blocked/no active spend per the note below; nothing required
+    unless there's a subscription to cancel.
 
 ## Live site: up and working
 
